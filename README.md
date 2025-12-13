@@ -48,17 +48,14 @@ Users must download the dataset manually from Kaggle and configure the dataset p
 
 ```
 segformer-metaheuristic-refinement/
-│
 ├── README.md
-├── segmentation_research.pdf
-│
 ├── notebooks/
-│   └── segmentation_metaheuristic_pipeline.ipynb
-│
-└── results/   (optional, only if you want)
-    ├── radar_chart.png
-    ├── raw_vs_optimized.png
-    └── training_curve.png
+│   └── ITS_Reasearch.ipynb
+└── results/   
+    ├── flow_diagram.jpeg
+    ├── radar_chart.jpeg
+    ├── training_val_loss.png
+    └── val_miou.png
 ```
 
 # Methodology
