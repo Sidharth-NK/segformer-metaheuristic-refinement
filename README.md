@@ -8,7 +8,7 @@ We introduce a *hybrid two-stage pipeline* combining a fine-tuned *SegFormer* mo
 - Particle Swarm Optimization (PSO)
 - Genetic Algorithm (GA)
 - Differential Evolution (DE)
-- Artificcial Bee Colony (ABC)
+- Artificial Bee Colony (ABC)
 - Simulated Annealing (SA)
 
 The goal is to improve *boundary precision, mIoU, Dice Score, and Recall* on the *Indian Driving Dataset (IDD)* — one of the most challenging datasets due to unstructured road scenes.
@@ -24,7 +24,25 @@ This research benchmarks *five metaheuristic optimization algorithms* as post-pr
 - Benchmarked five global optimization algorithms — PSO, GA, DE, ABC, and SA — as post-processing enhancement methods
 - Achieved measurable improvements in key evaluation metrics, including mIoU, Dice Score, and Recall
 - Provided visual + quantitative comparisons
-- Released a fully reproducible pipeline, with modular Python scripts, Colab notebooks, and organized experiment results
+- Released a fully reproducible pipeline, implemented using Colab notebooks with organized experiment results.
+
+## Dataset
+
+This project uses the **Indian Driving Dataset (IDD)** for semantic segmentation.
+
+- **Source**: Kaggle  
+- **Dataset**: Indian Driving Dataset (IDD)  
+- **Images**: 10,000+  
+- **Classes**: 34 semantic classes  
+- **Format**: JPG images with JSON annotations  
+
+Dataset link:  
+https://www.kaggle.com/datasets/manjotpahwa/indian-driving-dataset/data
+
+**Note**:  
+The dataset is **not included** in this repository due to size and licensing constraints.  
+Users must download the dataset manually from Kaggle and configure the dataset path in the notebook.
+
 
 # Project Structure
 
@@ -44,23 +62,23 @@ segformer-metaheuristic-refinement/
 ```
 
 # Methodology
-1️⃣ Dataset Processing
+1. Dataset Processing
 
 - Used IDD (Indian Driving Dataset)
 - JSON annotations → grayscale masks
 - 70/30 train-test split
 
-2️⃣ SegFormer Fine-Tuning
+2. SegFormer Fine-Tuning
 
 - Loaded pretrained ADE20K SegFormer
 - Modified head → 35 classes
 - Trained with AMP (Automatic Mixed Precision)
 
-3️⃣ Raw Mask Generation
+3. Raw Mask Generation
 
 - SegFormer produces initial predictions (raw masks).
 
-4️⃣ Metaheuristic Post-Processing
+4. Metaheuristic Post-Processing
 
 - Algorithms operate along boundary pixels to refine mask geometry.
 - Each algorithm optimizes a fitness function based on:
@@ -68,10 +86,30 @@ segformer-metaheuristic-refinement/
 - Pixel confidence
 - Boundary smoothness
 
-5️⃣ Evaluation Metrics
+5. Evaluation Metrics
 
 - Accuracy
 - mIoU
 - Precision
 - Recall
 - Dice Score
+
+## Results Summary
+
+All five optimization algorithms improved segmentation performance over the raw SegFormer output, particularly in boundary-sensitive metrics.
+
+- **PSO** achieved the most consistent improvement across **mIoU and Recall**
+- **GA and DE** demonstrated strong refinement performance
+
+(Refer to the research paper and result visualizations for detailed comparisons.)
+
+---
+
+## License
+
+The **source code** in this repository is licensed under the **MIT License**.
+
+The **Indian Driving Dataset (IDD)** is subject to its own license and is **not distributed** with this repository.
+
+If you use this work in academic research, please provide appropriate citation.
+
